@@ -1,131 +1,112 @@
-🏥 SilentCare — Privacy-First AI Health Companion
+# 🏥 SilentCare — Privacy-First AI Health Companion
 
-SilentCare is a privacy-first, on-device AI system that detects early signs of stress, sleep disruption, and behavioral drift by analyzing daily phone usage patterns. No camera, no microphone, no wearables, no cloud storage — just actionable insights for mental wellbeing.
+![SilentCare Banner](https://via.placeholder.com/800x200?text=SilentCare)
 
-🌟 Features
+**SilentCare** is a privacy-first, on-device AI system that detects early signs of stress, sleep disruption, and behavioral drift by analyzing **daily phone usage patterns**. No camera, no microphone, no wearables, no cloud storage — just actionable insights for mental wellbeing.
 
-Behavioral Drift Detection
+---
 
-Tracks typing speed, screen time, app usage, and night-time activity
+## 🌟 Features
 
-Computes Health Drift Score (0–100) to reflect mental wellbeing trends
+- **Behavioral Drift Detection**
+  - Tracks typing speed, screen time, app usage, and night-time activity
+  - Computes a **Health Drift Score (0–100)** to reflect mental wellbeing trends  
 
-Privacy-First
+- **Privacy-First**
+  - Fully on-device computation
+  - No personal content, messages, or sensitive data collected
+  - Optional Firebase integration for trend tracking (cloud only for demo)  
 
-Fully on-device computation
+- **AI-Powered Insights**
+  - Gemini + Genkit generate **personalized recommendations**
+  - Detects trends over multiple days
+  - Provides predictive tips for upcoming days  
 
-No personal content, messages, or sensitive data collected
+- **Interactive Dashboard**
+  - Multi-day line charts for typing speed, screen time, and night usage
+  - Color-coded Health Drift Score:
+    - 🟢 0–30 → Normal  
+    - 🟡 31–60 → Mild Stress  
+    - 🔴 61–100 → High Risk  
+  - Personalized action tips & gamified mini-challenges  
 
-Optional Firebase integration for trend tracking (cloud only for demo)
+- **Gamified Habit Formation**
+  - Daily mini-challenges to reduce night phone usage or improve sleep  
+  - Motivational tips to encourage healthy behavior  
 
-AI-Powered Insights
+---
 
-Gemini + Genkit generate personalized recommendations
+## 🛠 Tech Stack
 
-Detects trends over multiple days
+| Layer | Technology |
+|-------|------------|
+| AI / Logic | Gemini AI, Genkit |
+| Frontend | NextJS + TypeScript + Tailwind CSS |
+| Backend / Storage | Optional Firebase Firestore |
+| Development | Node.js, React, Android Studio (optional mobile demo) |
 
-Provides forward-looking predictive tips
+---
 
-Interactive Dashboard
+## ⚡ How It Works
 
-Multi-day line charts for typing speed, screen time, and night usage
+1. **Data Collection**
+   - Tracks daily typing speed, screen time, app usage, and night usage
+   - Stores baseline locally (or optionally in Firebase)  
 
-Color-coded Health Drift Score:
+2. **AI Processing**
+   - Health Drift Score calculated using behavioral trends
+   - Gemini AI + Genkit generate:
+     - Personalized recommendations  
+     - Multi-day trends analysis  
+     - Predictive future scores  
 
-🟢 0–30 → Normal
+3. **Dashboard / Visualization**
+   - Displays current score with color code
+   - Shows actionable tips and challenges
+   - Graphs trends over the last 7 days  
 
-🟡 31–60 → Mild Stress
+---
 
-🔴 61–100 → High Risk
+## 🎯 Use Case / Impact
 
-Personalized action tips & gamified mini-challenges
+- Early detection of **stress, burnout, and sleep issues**
+- Encourages **healthy phone usage and sleep habits**
+- Useful for students, remote workers, and anyone seeking **self-care tools**
+- Fully **privacy-compliant and ethical AI design**  
 
-Gamified Habit Formation
+---
 
-Daily mini-challenges to reduce night phone usage or improve sleep
+## 📈 Demo / Testing
 
-Motivational tips to encourage healthy behavior
+1. **Simulated User Data**
+   - 7-day mock dataset to test Health Drift calculations and trends  
 
-🛠 Tech Stack
-Layer	Technology
-AI / Logic	Gemini AI, Genkit
-Frontend	NextJS + TypeScript + Tailwind CSS
-Backend / Storage	Optional Firebase Firestore
-Development	Node.js, React, Android Studio (for optional mobile demo)
-⚡ How It Works
+2. **Live Dashboard**
+   - Dynamic score updates based on simulated behavior  
 
-Data Collection
+3. **Gamified Interactions**
+   - Mini-challenges react to daily trends  
 
-Tracks daily typing speed, screen time, app usage, and night usage
+4. **Optional Firebase Integration**
+   - Stores daily scores and trends for multi-day visualization  
 
-Stores baseline locally (or optionally in Firebase)
+---
 
-AI Processing
+## 💡 Future Enhancements
 
-Health Drift Score calculated using behavioral trends
+- Mobile app integration (Android/iOS)
+- Customizable AI insights per user preference
+- Community challenges or social sharing features
+- Advanced predictive models for long-term wellbeing tracking
 
-Gemini AI + Genkit generate:
+---
 
-Personalized recommendations
+## 🚀 How to Run
 
-Multi-day trends analysis
-
-Predictive future scores
-
-Dashboard / Visualization
-
-Displays current score with color code
-
-Shows actionable tips and challenges
-
-Graphs trends over the last 7 days
-
-🎯 Use Case / Impact
-
-Early detection of stress, burnout, and sleep issues
-
-Encourages healthy phone usage and sleep habits
-
-Useful for students, remote workers, and anyone seeking self-care tools
-
-Fully privacy-compliant and ethical AI design
-
-📈 Demo / Testing
-
-Simulated User Data
-
-7-day mock dataset to test Health Drift calculations and trends
-
-Live Dashboard
-
-Dynamic score updates based on simulated behavior
-
-Gamified Interactions
-
-Mini-challenges react to daily trends
-
-Optional Firebase Integration
-
-Stores daily scores and trends for multi-day visualization
-
-💡 Future Enhancements
-
-Mobile app integration (Android/iOS)
-
-Customizable AI insights per user preference
-
-Community challenges or social sharing features
-
-Advanced predictive models for long-term wellbeing tracking
-
-🚀 How to Run
-
-Clone this repo:
-
-git clone https://github.com/yourusername/silentcare.git
-cd silentcare
-
-
+1. Clone this repo:  
+```bash
+git clone https://github.com/yourusername/SilentCare.git
+cd SilentCare
 Install dependencies:
 
 npm install
@@ -134,20 +115,9 @@ npm install
 Run development server:
 
 npm run dev
-
-
-Open your browser at http://localhost:3000 and see the dashboard with mock data.
-
-Optional: Configure Firebase Firestore in .env and add google-services.json for cloud persistence.
-
-📊 Screenshots
-
-
-Health Drift Score, trends, and actionable tips
-
 📄 Privacy & Ethics
 
-SilentCare is fully privacy-first. No personal messages, location, or camera/microphone data is collected. All processing can run entirely on-device.
+SilentCare runs fully on-device. No camera, microphone, location, or personal messages are collected. All data is optional and anonymized.
 
 🏆 Hackathon Readiness
 
