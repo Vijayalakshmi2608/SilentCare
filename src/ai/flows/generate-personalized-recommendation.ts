@@ -50,14 +50,16 @@ const prompt = ai.definePrompt({
   name: 'generatePersonalizedRecommendationPrompt',
   input: {schema: GeneratePersonalizedRecommendationInputSchema},
   output: {schema: GeneratePersonalizedRecommendationOutputSchema},
-  prompt: `You are a well-being assistant that generates personalized and actionable suggestions for users based on their Health Drift Score and detected behavioral changes.
+  prompt: `You are an AI health assistant. Given the user's Health Drift Score and their data trends, generate a 2–3 sentence explanation for the user.
+Your explanation should be simple and human-friendly. It must explain why the score is high, what specific behavior changed, and why the recommendation matters.
 
-  Health Drift Score: {{{healthDriftScore}}}
-  Typing speed drop: {{{typingSpeedDrop}}}%
-  Late-night usage increase: {{{nightUsageIncrease}}}%
-  Screen time change: {{{screenTimeChange}}}%
+User Data:
+- Health Drift Score: {{{healthDriftScore}}}
+- Typing speed drop: {{{typingSpeedDrop}}}%
+- Late-night usage increase: {{{nightUsageIncrease}}}%
+- Screen time change: {{{screenTimeChange}}}%
 
-  Based on this information, provide a single, simple, and actionable suggestion to improve the user's well-being. For example, suggest adjusting their sleep schedule or taking a break from screen time.
+Example: "Your score is a bit high today mainly because your screen time after 11 PM has increased. To help improve your sleep quality and feel more rested, try winding down without screens an hour before bed."
 `,
 });
 
