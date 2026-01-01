@@ -5,7 +5,8 @@ import { analyzeBehavioralTrends } from '@/ai/flows/analyze-trends-flow';
 import { generateChallenges } from '@/ai/flows/generate-challenges-flow';
 import { generateWellbeingTips } from '@/ai/flows/generate-wellbeing-tips-flow';
 import { predictHealthDrift } from '@/ai/flows/predict-health-drift-flow';
-import type { DriftData, DailyData, GenerateChallengesOutput, GenerateWellbeingTipsOutput, PredictHealthDriftOutput } from '@/lib/types';
+import { generateShareableMessage } from '@/ai/flows/generate-shareable-message-flow';
+import type { DriftData, DailyData, GenerateChallengesOutput, GenerateWellbeingTipsOutput, PredictHealthDriftOutput, GenerateShareableMessageOutput } from '@/lib/types';
 
 export async function getRecommendation(driftData: DriftData): Promise<string> {
   try {
@@ -44,4 +45,8 @@ export async function getWellbeingTips(dailyData: DailyData): Promise<GenerateWe
 
 export async function getHealthDriftPrediction(data: (DailyData & { day: number })[]): Promise<PredictHealthDriftOutput> {
     return predictHealthDrift(data);
+}
+
+export async function getShareableMessage(achievement: string): Promise<GenerateShareableMessageOutput> {
+    return generateShareableMessage({ achievement });
 }

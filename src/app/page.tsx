@@ -11,6 +11,7 @@ import { type DailyData, type BaselineData, type DriftData, type FormSchema } fr
 import { calculateBaseline, calculateDrift } from '@/lib/analysis';
 import { getRecommendation } from '@/app/actions';
 import { Logo } from '@/components/icons/logo';
+import { ShareFeature } from '@/components/share-feature';
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
@@ -96,14 +97,15 @@ export default function Home() {
             </div>
           )}
         </CardContent>
-        {isClient && !result && (
-            <CardFooter className="flex-col gap-2">
-                {dailyEntries.length > 0 && (
-                  <Button variant="ghost" size="sm" onClick={handleReset} className="text-muted-foreground">
-                    <RefreshCw className="mr-2 h-4 w-4" /> Reset All Data
-                  </Button>
-                )}
-            </CardFooter>
+        {isClient && (
+          <CardFooter className="flex-col gap-4">
+            {result && <ShareFeature />}
+            {dailyEntries.length > 0 && !result && (
+              <Button variant="ghost" size="sm" onClick={handleReset} className="text-muted-foreground">
+                <RefreshCw className="mr-2 h-4 w-4" /> Reset All Data
+              </Button>
+            )}
+          </CardFooter>
         )}
       </Card>
       <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">

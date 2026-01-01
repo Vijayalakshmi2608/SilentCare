@@ -54,3 +54,8 @@ export type PredictHealthDriftOutput = {
     day9: PredictionDay;
     day10: PredictionDay;
 };
+
+export type GenerateShareableMessageOutput = {
+    sentence1: string;
+    sentence2: string;
+};
