@@ -2,7 +2,8 @@
 'use server';
 import { generatePersonalizedRecommendation } from '@/ai/flows/generate-personalized-recommendation';
 import { analyzeBehavioralTrends } from '@/ai/flows/analyze-trends-flow';
-import type { DriftData, DailyData } from '@/lib/types';
+import { generateChallenges } from '@/ai/flows/generate-challenges-flow';
+import type { DriftData, DailyData, GenerateChallengesOutput } from '@/lib/types';
 
 export async function getRecommendation(driftData: DriftData): Promise<string> {
   try {
@@ -23,4 +24,14 @@ export async function getRecommendation(driftData: DriftData): Promise<string> {
 
 export async function getTrendAnalysis(data: (DailyData & { day: number })[]) {
     return analyzeBehavioralTrends(data);
+}
+
+export async function getChallenges(driftData: DriftData): Promise<GenerateChallengesOutput> {
+    const input = {
+      healthDriftScore: driftData.healthDriftScore,
+      typingSpeedDrop: driftData.typingSpeedDrop,
+      nightUsageIncrease: driftData.nightUsageIncrease,
+      screenTimeChange: driftData.screenTimeChange,
+    };
+    return generateChallenges(input);
 }

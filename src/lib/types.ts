@@ -22,3 +22,14 @@ export type FormSchema = {
   screenTime: number;
   nightUsage: number;
 };
+
+export type Challenge = {
+    name: string;
+    points: number;
+};
+  
+export type GenerateChallengesOutput = {
+    challenge1: Challenge;
+    challenge2: Challenge;
+    challenge3: Challenge;
+};
