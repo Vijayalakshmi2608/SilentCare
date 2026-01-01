@@ -31,10 +31,13 @@ export function calculateDrift(baseline: BaselineData, current: DailyData): Drif
     ? ((current.screenTime - baseline.screenTime) / baseline.screenTime) * 100
     : current.screenTime > 0 ? 100 : 0;
 
+  // Screen time change contributes to score whether it goes up or down significantly
+  const screenTimeScoreFactor = Math.abs(screenTimeChange);
+
   const score =
     typingSpeedDrop * 0.4 +
     nightUsageIncrease * 0.3 +
-    Math.abs(screenTimeChange) * 0.3;
+    screenTimeScoreFactor * 0.3;
 
   const healthDriftScore = Math.round(Math.min(100, Math.max(0, score)));
 

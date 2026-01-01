@@ -1,16 +1,17 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { getDriftScoreColor } from '@/lib/analysis';
-import { DriftData } from '@/lib/types';
+import { DriftData, DailyData } from '@/lib/types';
 import { RefreshCw, TrendingUp, TrendingDown, Lightbulb } from 'lucide-react';
 import { TypingIcon } from './icons/typing-icon';
 import { ScreenTimeIcon } from './icons/screen-time-icon';
 import { NightUsageIcon } from './icons/night-usage-icon';
+import { TrendsChart } from './trends-chart';
 
 interface DashboardProps extends DriftData {
   recommendation: string;
   onReset: () => void;
+  chartData: DailyData[];
 }
 
 export function Dashboard({
@@ -20,6 +21,7 @@ export function Dashboard({
   screenTimeChange,
   recommendation,
   onReset,
+  chartData,
 }: DashboardProps) {
   const colorInfo = getDriftScoreColor(healthDriftScore);
 
@@ -30,7 +32,6 @@ export function Dashboard({
   };
 
   const typingChangeInfo = getChangeInfo(-typingSpeedDrop); // drop is negative change
-  const screenTimeChangeInfo = getChangeInfo(-screenTimeChange); // more screen time is a negative change for this icon
   const nightUsageChangeInfo = getChangeInfo(nightUsageIncrease);
 
   return (
@@ -68,6 +69,14 @@ export function Dashboard({
           </div>
         </div>
       </div>
+      
+      {chartData && chartData.length > 1 && (
+        <div>
+           <h3 className="text-lg font-semibold mb-3 text-center">7-Day Trend</h3>
+           <TrendsChart data={chartData} />
+        </div>
+      )}
+
 
       <div>
         <h3 className="text-lg font-semibold mb-3 text-center">What Changed Today?</h3>
@@ -99,7 +108,7 @@ export function Dashboard({
               <p className="text-sm text-muted-foreground">Increase from baseline</p>
             </div>
             <span className={`text-lg font-semibold ${nightUsageChangeInfo.color}`}>
-              {nightUsageIncrease}%
+              {nightUsageIncrease > 0 ? '+' : ''}{nightUsageIncrease}%
             </span>
           </li>
         </ul>

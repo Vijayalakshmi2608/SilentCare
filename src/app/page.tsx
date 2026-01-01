@@ -25,9 +25,9 @@ export default function Home() {
 
   const handleFormSubmit = async (data: FormSchema) => {
     setIsLoading(true);
-    const newEntry = {
+    const newEntry: DailyData = {
       typingSpeed: Number(data.typingSpeed),
-      screenTime: Number(data.screenTime),
+      screenTime: Number(data.screenTime) * 60, // Convert hours to minutes
       nightUsage: Number(data.nightUsage),
     };
     const newEntries = [...dailyEntries, newEntry];
@@ -52,8 +52,10 @@ export default function Home() {
     setBaseline(null);
     setResult(null);
   };
+  
+  const daysToShow = dailyEntries.slice(-7);
 
-  const daysRemaining = 3 - dailyEntries.length;
+  const daysRemaining = baseline ? 0 : Math.max(0, 3 - dailyEntries.length);
 
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 sm:p-6 md:p-8">
@@ -74,6 +76,7 @@ export default function Home() {
                 {...result.driftData}
                 recommendation={result.recommendation}
                 onReset={handleReset}
+                chartData={daysToShow}
               />
             ) : (
               <>
@@ -105,7 +108,7 @@ export default function Home() {
       </Card>
       <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
         <ShieldCheck className="h-5 w-5 text-green-500" />
-        <p>SilentCare runs fully on your device. No data is stored online or shared.</p>
+        <p>Silent Sentinel operates fully on your device. No data is stored online or shared.</p>
       </div>
     </main>
   );

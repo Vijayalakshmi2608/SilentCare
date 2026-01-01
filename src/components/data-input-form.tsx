@@ -10,13 +10,19 @@ import { Loader2 } from 'lucide-react';
 import { FormSchema } from '@/lib/types';
 
 const formSchema = z.object({
-  typingSpeed: z.coerce.number().min(1, { message: 'Must be greater than 0.' }).max(200),
-  screenTime: z.coerce.number().min(0).max(24),
-  nightUsage: z.coerce.number().min(0).max(360),
+  typingSpeed: z.string().refine(val => !isNaN(Number(val)) && Number(val) > 0 && Number(val) <= 200, {
+    message: "Must be a number between 1 and 200.",
+  }),
+  screenTime: z.string().refine(val => !isNaN(Number(val)) && Number(val) >= 0 && Number(val) <= 24, {
+    message: "Must be a number between 0 and 24.",
+  }),
+  nightUsage: z.string().refine(val => !isNaN(Number(val)) && Number(val) >= 0 && Number(val) <= 360, {
+    message: "Must be a number between 0 and 360.",
+  }),
 });
 
 interface DataInputFormProps {
-  onSubmit: (data: FormSchema) => void;
+  onSubmit: (data: z.infer<typeof formSchema>) => void;
   isLoading: boolean;
 }
 
@@ -24,9 +30,9 @@ export function DataInputForm({ onSubmit, isLoading }: DataInputFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      typingSpeed: 40,
-      screenTime: 5.5,
-      nightUsage: 30,
+      typingSpeed: "40",
+      screenTime: "5.5",
+      nightUsage: "30",
     },
   });
 

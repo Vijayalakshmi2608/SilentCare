@@ -1,6 +1,6 @@
 export type DailyData = {
   typingSpeed: number; // words per minute
-  screenTime: number; // hours or minutes, be consistent
+  screenTime: number; // minutes
   nightUsage: number; // minutes
 };
 
@@ -18,9 +18,9 @@ export type DriftData = {
 };
 
 export type FormSchema = {
-  typingSpeed: number;
-  screenTime: number;
-  nightUsage: number;
+  typingSpeed: string;
+  screenTime: string;
+  nightUsage: string;
 };
 
 export type Challenge = {
