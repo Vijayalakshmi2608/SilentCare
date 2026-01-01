@@ -1,33 +1,37 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
+// Custom hook for persisting state in local storage
 export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T) => void] {
-  const [storedValue, setStoredValue] = useState<T>(initialValue);
+  // Memoize the initialValue to prevent re-renders if it's an object or array
+  const memoizedInitialValue = useMemo(() => initialValue, []);
 
-  useEffect(() => {
+  // Initialize state with a function to read from local storage only on the client
+  const [storedValue, setStoredValue] = useState<T>(() => {
+    // This part runs only once on the client during initial hydration
+    if (typeof window === 'undefined') {
+      return memoizedInitialValue;
+    }
     try {
       const item = window.localStorage.getItem(key);
-      if (item) {
-        setStoredValue(JSON.parse(item));
-      } else {
-        setStoredValue(initialValue);
+      return item ? JSON.parse(item) : memoizedInitialValue;
+    } catch (error) {
+      console.error(`Error reading localStorage key “${key}”:`, error);
+      return memoizedInitialValue;
+    }
+  });
+
+  // useEffect to update local storage when storedValue changes
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(storedValue));
+      } catch (error) {
+        console.error(`Error writing to localStorage key “${key}”:`, error);
       }
-    } catch (error) {
-      console.error(error);
-      setStoredValue(initialValue);
     }
-  }, [key, initialValue]);
+  }, [key, storedValue]);
 
-  const setValue = (value: T) => {
-    try {
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-      setStoredValue(valueToStore);
-      window.localStorage.setItem(key, JSON.stringify(valueToStore));
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  return [storedValue, setValue];
+  return [storedValue, setStoredValue];
 }
