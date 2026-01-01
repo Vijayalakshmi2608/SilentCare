@@ -4,7 +4,8 @@ import { generatePersonalizedRecommendation } from '@/ai/flows/generate-personal
 import { analyzeBehavioralTrends } from '@/ai/flows/analyze-trends-flow';
 import { generateChallenges } from '@/ai/flows/generate-challenges-flow';
 import { generateWellbeingTips } from '@/ai/flows/generate-wellbeing-tips-flow';
-import type { DriftData, DailyData, GenerateChallengesOutput, GenerateWellbeingTipsOutput } from '@/lib/types';
+import { predictHealthDrift } from '@/ai/flows/predict-health-drift-flow';
+import type { DriftData, DailyData, GenerateChallengesOutput, GenerateWellbeingTipsOutput, PredictHealthDriftOutput } from '@/lib/types';
 
 export async function getRecommendation(driftData: DriftData): Promise<string> {
   try {
@@ -39,4 +40,8 @@ export async function getChallenges(driftData: DriftData): Promise<GenerateChall
 
 export async function getWellbeingTips(dailyData: DailyData): Promise<GenerateWellbeingTipsOutput> {
     return generateWellbeingTips(dailyData);
+}
+
+export async function getHealthDriftPrediction(data: (DailyData & { day: number })[]): Promise<PredictHealthDriftOutput> {
+    return predictHealthDrift(data);
 }

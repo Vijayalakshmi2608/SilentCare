@@ -43,3 +43,14 @@ export type GenerateWellbeingTipsOutput = {
     tip1: Tip;
     tip2: Tip;
 };
+
+export type PredictionDay = {
+    score: number;
+    tip: string;
+};
+
+export type PredictHealthDriftOutput = {
+    day8: PredictionDay;
+    day9: PredictionDay;
+    day10: PredictionDay;
+};
