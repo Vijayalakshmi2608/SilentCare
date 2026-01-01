@@ -33,3 +33,13 @@ export type GenerateChallengesOutput = {
     challenge2: Challenge;
     challenge3: Challenge;
 };
+
+export type Tip = {
+    action: string;
+    message: string;
+};
+
+export type GenerateWellbeingTipsOutput = {
+    tip1: Tip;
+    tip2: Tip;
+};

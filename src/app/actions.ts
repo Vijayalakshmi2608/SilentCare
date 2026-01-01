@@ -3,7 +3,8 @@
 import { generatePersonalizedRecommendation } from '@/ai/flows/generate-personalized-recommendation';
 import { analyzeBehavioralTrends } from '@/ai/flows/analyze-trends-flow';
 import { generateChallenges } from '@/ai/flows/generate-challenges-flow';
-import type { DriftData, DailyData, GenerateChallengesOutput } from '@/lib/types';
+import { generateWellbeingTips } from '@/ai/flows/generate-wellbeing-tips-flow';
+import type { DriftData, DailyData, GenerateChallengesOutput, GenerateWellbeingTipsOutput } from '@/lib/types';
 
 export async function getRecommendation(driftData: DriftData): Promise<string> {
   try {
@@ -34,4 +35,8 @@ export async function getChallenges(driftData: DriftData): Promise<GenerateChall
       screenTimeChange: driftData.screenTimeChange,
     };
     return generateChallenges(input);
+}
+
+export async function getWellbeingTips(dailyData: DailyData): Promise<GenerateWellbeingTipsOutput> {
+    return generateWellbeingTips(dailyData);
 }
